@@ -1,5 +1,6 @@
 # Enterprise QA Engineering & Automation Suite
 
+[![Playwright Tests](https://github.com/myousufsiddiqi/qa-engineering-and-automation-suite/actions/workflows/playwright.yml/badge.svg)](https://github.com/myousufsiddiqi/qa-engineering-and-automation-suite/actions/workflows/playwright.yml)
 [![Playwright](https://img.shields.io/badge/Playwright-Enabled-45ba4b?logo=playwright)](https://playwright.dev/)
 [![Apache JMeter](https://img.shields.io/badge/Apache_JMeter-Performance-D22128?logo=apachejmeter)](https://jmeter.apache.org/)
 [![Jira](https://img.shields.io/badge/Jira-Agile_Testing-0052CC?logo=jira)](https://www.atlassian.com/software/jira)
@@ -13,7 +14,7 @@ A full-lifecycle Software Quality Assurance (SQA) and Software Development Engin
 
 ## 🏗️ System Architecture & Modules
 
-### 1. Automated UI & DOM Regression (`/03-playwright-e2e-automation`)
+### 1. Automated UI & DOM Regression (`/playwright-e2e-suite`)
 An enterprise-grade, data-driven UI automation suite targeting complex booking and state-management flows (Adactin Hotel & ToolsQA).
 * **Tech Stack:** Node.js, Playwright (Chromium, Firefox, WebKit).
 * **Key Implementations:**
@@ -22,7 +23,7 @@ An enterprise-grade, data-driven UI automation suite targeting complex booking a
   * **Web-First Assertions:** Utilizes Playwright's auto-waiting locators (`toBeVisible`, `not.toBeEmpty`) to handle asynchronous network rendering delays (e.g., Order ID generation).
   * **DRY Execution:** Utilizes `test.beforeEach()` hooks to optimize setup and teardown overhead across 7 concurrent positive and negative edge-case flows.
 
-### 2. Performance & Load Engineering (`/04-jmeter-performance-testing`)
+### 2. Performance & Load Engineering (`/jmeter-load-benchmarking`)
 Multi-threaded API benchmarking to identify server bottlenecks, response time degradation, and concurrency limits.
 * **Tech Stack:** Apache JMeter.
 * **Key Implementations:**
@@ -31,14 +32,14 @@ Multi-threaded API benchmarking to identify server bottlenecks, response time de
   * Extracted and chained dynamic session tokens using Regular Expression Extractors (`"email":"(.*?)"`).
   * Generated CLI-based CSV metric outputs mapping Latency, Throughput (req/sec), and Error % distributions.
 
-### 3. Agile Defect Tracking & BDD Specifications (`/02-jira-and-bdd-management`)
+### 3. Agile Defect Tracking & BDD Specifications (`/agile-test-management`)
 End-to-end defect lifecycle management and test case execution mapping.
-* **Tech Stack:** Jira AIO Tests.
+* **Tech Stack:** Jira Cloud, AIO Tests.
 * **Key Implementations:**
   * Translated unstructured application requirements into structured `Given/When/Then` Gherkin Behavior-Driven Development (BDD) specifications.
   * Mapped end-to-end traceability matrix from user story creation to final test cycle execution.
 
-### 4. Test Strategy & Validation Models (`/01-manual-test-strategy`)
+### 4. Test Strategy & Validation Models (`/test-design-specifications`)
 Core functional test engineering for stateful web forms (Jaiku/E-Commerce).
 * **Key Implementations:**
   * Applied Equivalence Class Partitioning (ECP) and Boundary Value Analysis (BVA) to minimize test suite bloat while maximizing coverage on authentication gates.
@@ -51,29 +52,32 @@ Core functional test engineering for stateful web forms (Jaiku/E-Commerce).
 **1. Clone the repository**
 ```bash
 git clone https://github.com/myousufsiddiqi/qa-engineering-and-automation-suite.git
-cd qa-engineering-and-automation-suite/03-playwright-e2e-automation/adactin-hotel-e2e-suite
+cd qa-engineering-and-automation-suite/playwright-e2e-suite
 ```
 
 **2. Install dependencies**
 ```bash
 npm install
-npm install -g npx
-npx playwright install
+npx playwright install --with-deps
 ```
 
 **3. Configure Environment Variables**
-Create a `.env` file in the root of the Playwright directory:
+Create a `.env` file in `playwright-e2e-suite/adactin-hotel-e2e-suite/`:
 ```env
 ADACTIN_USER=your_test_username
 ADACTIN_PASS=your_test_password
 ```
 
 **4. Execute the Test Suite**
-Run the tests in headless mode (default):
+Run the tests across headless browsers (Chromium, Firefox, WebKit):
 ```bash
-npx playwright test
+npm run test:ci
 ```
 Run with the Playwright UI inspector for visual debugging:
 ```bash
-npx playwright test --ui
+npm run test:ui
+```
+Generate and open the HTML test report:
+```bash
+npm run report
 ```

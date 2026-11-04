@@ -1,0 +1,26 @@
+{
+  "name": "adactin-hotel-e2e-suite",
+  "version": "1.0.0",
+  "description": "Adactin Hotel Booking E2E Playwright Suite",
+  "main": "index.js",
+  "scripts": {
+    "test": "playwright test",
+    "test:ui": "playwright test --ui",
+    "test:ci": "playwright test --project=chromium --project=firefox --project=webkit",
+    "report": "playwright show-report"
+  },
+  "keywords": [
+    "playwright",
+    "e2e",
+    "adactin"
+  ],
+  "author": "Muhammad Yousuf Siddiqi",
+  "license": "ISC",
+  "devDependencies": {
+    "@playwright/test": "^1.59.1",
+    "@types/node": "^25.6.0"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.9"
+  }
+}
