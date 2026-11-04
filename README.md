@@ -8,7 +8,7 @@
 
 A full-lifecycle Software Development Engineer in Test (SDET) monorepo demonstrating a comprehensive quality engineering pipeline. This architecture spans foundational manual test design, agile defect management, Page Object Model (POM) UI automation, and concurrent performance benchmarking.
 
-📺 **[Watch the 5-Minute Framework Architecture & Execution Walkthrough here](INSERT_YOUR_VIDEO_LINK_HERE)**
+📺 **[Watch the 5-Minute Framework Architecture & Execution Walkthrough here](https://drive.google.com/file/d/1DaI2iuNl6euDF-qIojMrRT0txoBLAPwe/view?usp=sharing)**
 
 ## 🏗️ Architecture & CI/CD Pipeline
 
