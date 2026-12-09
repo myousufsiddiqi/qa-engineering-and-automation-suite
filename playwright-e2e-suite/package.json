@@ -5,6 +5,7 @@
   "scripts": {
     "test": "playwright test",
     "test:ui": "playwright test --ui",
+    "test:api": "playwright test --project=api --workers=1",
     "test:ci": "playwright test --project=chromium --project=firefox --project=webkit",
     "report": "playwright show-report"
   },
@@ -19,7 +20,10 @@
   "license": "ISC",
   "devDependencies": {
     "@playwright/test": "^1.59.1",
-    "@types/node": "^25.6.0"
+    "@types/node": "^25.6.0",
+    "ajv": "^8.20.0",
+    "allure-playwright": "^3.16.0",
+    "winston": "^3.19.0"
   },
   "dependencies": {
     "dotenv": "^18.0.9"
